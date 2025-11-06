@@ -1,0 +1,39 @@
+---
+- name: EDA Database Management Jobs Playbook
+  hosts: all
+  become: yes
+  tasks:
+    - name: Ensure the EDA tables are cleaned up
+      vars:
+        tables:
+          - core_audit_event_audit_actions
+          - core_audit_event
+          - core_audit_action
+          - core_audit_rule
+      loop: "{{ tables }}"
+      community.general.postgresql_query:
+        db: eda_controller
+        query: "DELETE FROM {{ item }}"
+
+    - name: Ensure the EDA rulebook processes are cleaned up
+      community.postgresql.postgresql_query:
+        db: eda_controller
+        query:
+          - |
+            DELETE FROM core_activation_instance_job_instance
+            WHERE activation_instance_id IN (
+              SELECT id FROM core_rulebook_process WHERE status <> 'running'
+            );
+          - |
+            DELETE FROM core_rulebook_process_log
+            WHERE activation_instance_id IN (
+              SELECT id FROM core_rulebook_process WHERE status <> 'running'
+            );
+          - |
+            DELETE FROM core_rulebookprocessqueue
+            WHERE process_id IN (
+              SELECT id FROM core_rulebook_process WHERE status <> 'running'
+            );
+          - |
+            DELETE FROM core_rulebook_process
+            WHERE status <> 'running';
