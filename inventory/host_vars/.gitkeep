@@ -1,0 +1,3 @@
+# host_vars directory
+# Place host-specific variable files here
+# Example: host_vars/eda-controller-01.example.com.yml

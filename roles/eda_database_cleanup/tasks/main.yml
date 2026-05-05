@@ -1,0 +1,67 @@
+---
+# tasks file for eda_database_cleanup
+
+- name: Clean up EDA audit tables
+  loop: "{{ eda_database_cleanup_audit_tables }}"
+  community.general.postgresql_query:
+    db: "{{ eda_database_cleanup_database }}"
+    query: "DELETE FROM {{ item }}"
+  register: __eda_database_cleanup_audit_result
+  changed_when: __eda_database_cleanup_audit_result['rowcount'] | default(0) > 0
+  tags:
+    - eda_database_cleanup
+    - eda_database_cleanup_audit
+
+- name: Clean up EDA activation instance job instances
+  community.postgresql.postgresql_query:
+    db: "{{ eda_database_cleanup_database }}"
+    query: |
+      DELETE FROM core_activation_instance_job_instance
+      WHERE activation_instance_id IN (
+        SELECT id FROM core_rulebook_process WHERE status <> 'running'
+      );
+  register: __eda_database_cleanup_activation_result
+  changed_when: __eda_database_cleanup_activation_result['rowcount'] | default(0) > 0
+  tags:
+    - eda_database_cleanup
+    - eda_database_cleanup_processes
+
+- name: Clean up EDA rulebook process logs
+  community.postgresql.postgresql_query:
+    db: "{{ eda_database_cleanup_database }}"
+    query: |
+      DELETE FROM core_rulebook_process_log
+      WHERE activation_instance_id IN (
+        SELECT id FROM core_rulebook_process WHERE status <> 'running'
+      );
+  register: __eda_database_cleanup_logs_result
+  changed_when: __eda_database_cleanup_logs_result['rowcount'] | default(0) > 0
+  tags:
+    - eda_database_cleanup
+    - eda_database_cleanup_processes
+
+- name: Clean up EDA rulebook process queue
+  community.postgresql.postgresql_query:
+    db: "{{ eda_database_cleanup_database }}"
+    query: |
+      DELETE FROM core_rulebookprocessqueue
+      WHERE process_id IN (
+        SELECT id FROM core_rulebook_process WHERE status <> 'running'
+      );
+  register: __eda_database_cleanup_queue_result
+  changed_when: __eda_database_cleanup_queue_result['rowcount'] | default(0) > 0
+  tags:
+    - eda_database_cleanup
+    - eda_database_cleanup_processes
+
+- name: Clean up EDA rulebook processes
+  community.postgresql.postgresql_query:
+    db: "{{ eda_database_cleanup_database }}"
+    query: |
+      DELETE FROM core_rulebook_process
+      WHERE status <> 'running';
+  register: __eda_database_cleanup_processes_result
+  changed_when: __eda_database_cleanup_processes_result['rowcount'] | default(0) > 0
+  tags:
+    - eda_database_cleanup
+    - eda_database_cleanup_processes

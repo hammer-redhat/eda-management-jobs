@@ -1,0 +1,25 @@
+---
+argument_specs:
+  main:
+    short_description: Main entry point for eda_database_cleanup role
+    description:
+      - Cleans up EDA controller database by removing audit event records
+        and non-running rulebook process records with their related data.
+    options:
+      eda_database_cleanup_database:
+        description: Name of the EDA controller PostgreSQL database
+        type: str
+        required: false
+        default: eda_controller
+      eda_database_cleanup_audit_tables:
+        description:
+          - List of audit tables to clean up in order
+          - Tables are cleaned in the order specified to respect foreign key constraints
+        type: list
+        elements: str
+        required: false
+        default:
+          - core_audit_event_audit_actions
+          - core_audit_event
+          - core_audit_action
+          - core_audit_rule

@@ -1,2 +1,14 @@
+# Ansible
 .ansible/*
+*.retry
+__pycache__/
+*.pyc
+collections/
+*.log
+
+# IDE
 .vscode/*
+.idea/
+
+# Claude
+rh-ansible-cop/*

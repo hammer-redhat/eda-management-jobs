@@ -1,0 +1,13 @@
+---
+# Group variables for eda_controllers
+# Override role defaults here as needed
+
+# Example: Use a different database name for this group
+# eda_database_cleanup_database: custom_eda_db
+
+# Example: Customize which audit tables to clean
+# eda_database_cleanup_audit_tables:
+#   - core_audit_event_audit_actions
+#   - core_audit_event
+#   - core_audit_action
+#   - core_audit_rule

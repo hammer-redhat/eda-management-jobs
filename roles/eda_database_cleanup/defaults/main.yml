@@ -1,0 +1,12 @@
+---
+# defaults file for eda_database_cleanup
+
+# Database name for EDA controller
+eda_database_cleanup_database: eda_controller
+
+# List of audit tables to clean up (in order)
+eda_database_cleanup_audit_tables:
+  - core_audit_event_audit_actions
+  - core_audit_event
+  - core_audit_action
+  - core_audit_rule

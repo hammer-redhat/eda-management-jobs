@@ -1,0 +1,18 @@
+---
+galaxy_info:
+  author: chrhamme
+  description: Cleans up EDA controller database tables for audit events and non-running rulebook processes
+  license: MIT
+  min_ansible_version: "2.11"
+  platforms:
+    - name: EL
+      versions:
+        - "8"
+        - "9"
+  galaxy_tags:
+    - eda
+    - database
+    - postgresql
+    - cleanup
+
+dependencies: []
